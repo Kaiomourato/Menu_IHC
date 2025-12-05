@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Sistema de Arquivos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .window {
+            width: 800px;
+            height: 500px;
+            background-color: #ffffff;
+            border: 1px solid #999;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-bar {
+            background-color: #ffffff;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 12px;
+        }
+
+        .window-icon {
+            color: #f0ad4e;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .menu-bar {
+            display: flex;
+            background-color: #f5f5f5;
+            padding: 2px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .menu-item {
+            position: relative;
+            padding: 5px 12px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background-color: #cce8ff;
+            color: #000;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            min-width: 240px;
+            z-index: 1000;
+            padding: 4px 0;
+        }
+
+        .menu-item:hover .dropdown {
+            display: block;
+        }
+
+        .dropdown-option {
+            padding: 6px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .dropdown-option:hover {
+            background-color: #0078d7;
+            color: white;
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-icon {
+            width: 16px;
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .dropdown-option:hover .option-icon {
+            color: white;
+        }
+
+        .shortcut {
+            opacity: 0.6;
+            font-size: 11px;
+            margin-left: 15px;
+        }
+
+        .dropdown-option:hover .shortcut {
+            opacity: 1;
+            color: #fff;
+        }
+
+        .separator {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 4px 38px 4px 10px; 
+        }
+
+        .content-area {
+            flex-grow: 1;
+            background-color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <div class="title-bar">
+            <i class="fas fa-folder window-icon"></i>
+            <span>C:\Users\Admin\IHC_Project</span>
+        </div>
+
+        <div class="menu-bar">
+            <div class="menu-item">
+                Arquivo
+                <div class="dropdown">
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-folder-plus option-icon"></i>
+                            <span>Nova Pasta</span>
+                        </div>
+                        <span class="shortcut">MD</span>
+                    </div>
+                    <div class="separator"></div>
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-trash-alt option-icon"></i>
+                            <span>Excluir</span>
+                        </div>
+                        <span class="shortcut">RD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                Editar
+                <div class="dropdown">
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-pen option-icon"></i>
+                            <span>Renomear</span>
+                        </div>
+                        <span class="shortcut">REN</span>
+                    </div>
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-arrow-right option-icon"></i>
+                            <span>Mover para...</span>
+                        </div>
+                        <span class="shortcut">MOVE</span>
+                    </div>
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-copy option-icon"></i>
+                            <span>Copiar Estrutura</span>
+                        </div>
+                        <span class="shortcut">XCOPY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                Exibir
+                <div class="dropdown">
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-th-large option-icon"></i>
+                            <span>Ícones Grandes</span>
+                        </div>
+                        <span class="shortcut">DIR /W</span>
+                    </div>
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-list option-icon"></i>
+                            <span>Lista Detalhada</span>
+                        </div>
+                        <span class="shortcut">DIR</span>
+                    </div>
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-sitemap option-icon"></i>
+                            <span>Árvore de Pastas</span>
+                        </div>
+                        <span class="shortcut">TREE</span>
+                    </div>
+                    <div class="separator"></div>
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-info-circle option-icon"></i>
+                            <span>Propriedades</span>
+                        </div>
+                        <span class="shortcut">ATTRIB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                Ferramentas
+                <div class="dropdown">
+                    <div class="dropdown-option">
+                        <div class="option-left">
+                            <i class="fas fa-terminal option-icon"></i>
+                            <span>Abrir Prompt</span>
+                        </div>
+                        <span class="shortcut">CD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <h1>Área de Trabalho</h1>
+        </div>
+    </div>
+
+    <script>
+        const options = document.querySelectorAll('.dropdown-option');
+        
+        options.forEach(option => {
+            option.addEventListener('click', (e) => {
+                const text = option.querySelector('.option-left span').innerText;
+                const cmd = option.querySelector('.shortcut').innerText;
+                console.log(`Comando: ${cmd} | Interface: ${text}`);
+            });
+        });
+    </script>
+</body>
+</html>
